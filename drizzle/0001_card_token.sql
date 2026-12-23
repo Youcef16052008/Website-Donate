@@ -1,0 +1,2 @@
+ALTER TABLE "volunteers" ADD COLUMN "card_token" uuid DEFAULT gen_random_uuid() NOT NULL;--> statement-breakpoint
+ALTER TABLE "volunteers" ADD CONSTRAINT "volunteers_card_token_unique" UNIQUE("card_token");

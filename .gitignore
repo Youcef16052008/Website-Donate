@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+build/
+.qa/
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+.DS_Store
+
+# local env secrets
+.env
+.env.*
+!.env.example
+_remote_inspect*/

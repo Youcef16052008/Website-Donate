@@ -1,0 +1,172 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { MemberCard } from "@/components/member/member-card";
+import { CountUp, Reveal } from "@/components/motion-primitives";
+import { ButtonLink } from "@/components/ui/button";
+import type { MissionPillar } from "@/db/schema";
+import type { SiteText } from "@/i18n/site";
+import type { Locale } from "@/lib/i18n";
+import type { getImpactStats } from "@/lib/queries/public";
+import { PILLARS } from "./pillar-badge";
+
+/**
+ * Placeholder pillar art (SVG in public/images/pillars/): the blueprint zip
+ * shipped no .jpg photos, so importing them broke the build. Replace these
+ * SVG files — same paths, .jpg also works — with real club photos.
+ * Three columns of different heights: the club's three pillars, holding up the same ground line.
+ */
+const columns: Record<MissionPillar, { image: string; height: string; focus: string }> = {
+  volunteering: { image: "/images/pillars/volunteering.svg", height: "84%", focus: "42% 50%" },
+  citizenship: { image: "/images/pillars/citizenship.svg", height: "100%", focus: "50% 45%" },
+  civil_society: { image: "/images/pillars/civil-society.svg", height: "91%", focus: "74% 50%" },
+};
+
+export function Hero({ t }: { t: SiteText }) {
+  return (
+    <section className="mx-auto grid max-w-6xl gap-x-14 gap-y-9 px-4 pt-9 pb-10 sm:px-6 sm:pt-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:pt-14 lg:pb-16">
+      <div>
+        <h1 className="text-[2.75rem] font-extrabold leading-[1.2] sm:text-6xl lg:text-[4.25rem]">{t.hero.title}</h1>
+        <p className="mt-4 max-w-xl text-lg text-ink-soft sm:mt-5">{t.hero.body}</p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <ButtonLink href="/join" size="lg" className="grow sm:grow-0 sm:px-9">
+            {t.hero.join}
+          </ButtonLink>
+          <ButtonLink href="/missions" variant="outline" size="lg" className="grow sm:grow-0">
+            {t.hero.missions}
+          </ButtonLink>
+        </div>
+      </div>
+
+      <Reveal>
+        <ul className="grid h-60 grid-cols-3 items-end gap-2 sm:h-96 sm:gap-3 lg:h-[30rem]">
+          {PILLARS.map((pillar, order) => {
+            const { image, height, focus } = columns[pillar];
+            return (
+              <li key={pillar} className="pillar" style={{ height, "--order": order } as CSSProperties}>
+                <Link
+                  href={`/missions?pillar=${pillar}`}
+                  className="group relative block h-full overflow-hidden rounded-xl bg-ink focus-visible:-outline-offset-4 focus-visible:outline-white"
+                >
+                  <Image
+                    src={image}
+                    alt={t.pillars[pillar].alt}
+                    fill
+                    preload
+                    sizes="(min-width: 1024px) 320px, (min-width: 640px) 260px, 170px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    style={{ objectPosition: focus }}
+                  />
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-ink via-ink/70 to-transparent"
+                  />
+                  <span className="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                    <span className="block text-[0.9375rem]/6 font-extrabold sm:text-xl/8">
+                      {t.pillars[pillar].name}
+                    </span>
+                    <span className="mt-1 hidden text-sm/6 text-white/90 sm:block">{t.pillars[pillar].body}</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <div aria-hidden className="mt-2 h-1 rounded-full bg-ink sm:mt-3" />
+
+        {/* Phones: the columns are too narrow for a sentence, so it moves below them. */}
+        <dl className="mt-5 space-y-2 sm:hidden">
+          {PILLARS.map((pillar) => (
+            <div key={pillar}>
+              <dt className="inline font-extrabold">{t.pillars[pillar].name}: </dt>
+              <dd className="inline text-ink-soft">{t.pillars[pillar].body}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+    </section>
+  );
+}
+
+export function ImpactStrip({
+  stats,
+  locale,
+  t,
+}: {
+  stats: Awaited<ReturnType<typeof getImpactStats>>;
+  locale: Locale;
+  t: SiteText;
+}) {
+  const figures: [string, number][] = [
+    [t.impact.volunteers, stats.activeVolunteers],
+    [t.impact.missions, stats.completedMissions],
+    [t.impact.hours, stats.totalHoursVolunteered],
+    [t.impact.certificates, stats.certificatesIssued],
+  ];
+  // On launch day four zeros would say the opposite of what this strip is for.
+  if (figures.every(([, value]) => value === 0)) return null;
+
+  return (
+    <section aria-labelledby="impact-title" className="border-y border-line bg-surface-muted">
+      <h2 id="impact-title" className="sr-only">
+        {t.impact.title}
+      </h2>
+      <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-7 px-4 py-9 sm:px-6 md:grid-cols-4 md:py-10">
+        {figures.map(([label, value]) => (
+          <div key={label} className="flex flex-col-reverse border-s-2 border-line ps-4">
+            <dt className="font-semibold text-ink-soft">{label}</dt>
+            <dd className="text-4xl/12 font-extrabold tabular-nums text-brand-green sm:text-5xl/14">
+              <CountUp value={value} locale={locale} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+export function HowItWorks({ locale, t }: { locale: Locale; t: SiteText }) {
+  return (
+    <section aria-labelledby="how-title" className="border-t border-line bg-surface-muted">
+      <div className="mx-auto grid max-w-6xl gap-x-16 gap-y-12 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_auto] lg:items-center lg:py-20">
+        <div>
+          <h2 id="how-title" className="text-3xl font-extrabold sm:text-4xl">
+            {t.how.title}
+          </h2>
+          <ol className="mt-8 max-w-xl space-y-7">
+            {t.how.steps.map((step, i) => (
+              <li key={step.title} className="flex gap-5">
+                <span
+                  aria-hidden
+                  className="w-7 shrink-0 text-center text-3xl/8 font-extrabold tabular-nums text-brand-green"
+                >
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="text-lg font-extrabold">{step.title}</h3>
+                  <p className="mt-1 text-ink-soft">{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <ButtonLink href="/join" size="lg" className="mt-9 w-full sm:w-auto sm:px-9">
+            {t.hero.join}
+          </ButtonLink>
+        </div>
+
+        <MemberCard
+          id="sample"
+          className="mx-auto"
+          name={t.how.sampleName}
+          code="AJAS-7F3A21"
+          status="active"
+          hours={24}
+          missions={6}
+          since={new Date().getFullYear()}
+          locale={locale}
+          t={t}
+        />
+      </div>
+    </section>
+  );
+}
