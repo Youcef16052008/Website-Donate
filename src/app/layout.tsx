@@ -10,24 +10,24 @@ import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [t, locale, base] = await Promise.all([getSiteText(), getLocale(), baseUrl()]);
-  const title = `${t.brand.club} | ${t.brand.association}`;
+  const title = `${t.brand.club} | ${t.brand.associationShort}`;
 
   return {
     metadataBase: new URL(base),
-    title: { default: title, template: `%s | ${t.brand.association}` },
+    title: { default: title, template: `%s | ${t.brand.clubShort}` },
     description: t.brand.description,
-    applicationName: t.brand.association,
+    applicationName: t.brand.clubShort,
     manifest: "/manifest.json",
     openGraph: {
       type: "website",
-      siteName: t.brand.association,
+      siteName: t.brand.clubShort,
       title,
       description: t.brand.description,
       locale: locale === "ar" ? "ar_DZ" : "en",
       images: [{ url: "/og.jpg", width: 1200, height: 630, alt: t.hero.title }],
     },
     twitter: { card: "summary_large_image" },
-    appleWebApp: { capable: true, title: t.brand.association, statusBarStyle: "default" },
+    appleWebApp: { capable: true, title: t.brand.clubShort, statusBarStyle: "default" },
     formatDetection: { telephone: false },
   };
 }

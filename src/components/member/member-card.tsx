@@ -60,8 +60,8 @@ export function MemberCard({
         <header className="flex items-center gap-3">
           <Logo surface="dark" className="size-11 rounded-full object-contain" />
           <div className="min-w-0 leading-tight">
-            <p className="text-base/6 font-extrabold">{t.brand.association}</p>
-            <p className="text-xs/5 text-white/75">{t.brand.club}</p>
+            <p className="text-base/6 font-extrabold">{t.brand.clubShort}</p>
+            <p className="text-xs/5 text-white/75">{t.brand.affiliatedLine}</p>
           </div>
         </header>
 

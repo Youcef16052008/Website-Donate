@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 import { khatimPath } from "@/lib/khatim";
 
 /**
- * Official A.J.A.S El-Khawarizmi emblem (public/brand/logo.png): a circular,
+ * Official Volunteer Club emblem (public/brand/logo.png): a circular,
  * transparent-corner 640x640 PNG generated together with the PWA icons and the
  * PDF certificate logo by scripts/generate-icons.mjs.
  *
@@ -32,6 +32,20 @@ export function Logo({
         surface === "dark" ? "ring-2 ring-white/25 ring-offset-2 ring-offset-obsidian" : "ring-1 ring-line",
         className,
       )}
+    />
+  );
+}
+
+export function ParentLogo({ alt = "", className }: { alt?: string; className?: string }) {
+  return (
+    <Image
+      src="/brand/khawarizmi-logo.png"
+      alt={alt}
+      width={640}
+      height={640}
+      unoptimized
+      loading="eager"
+      className={cn("shrink-0 rounded-lg bg-white object-contain ring-1 ring-line", className)}
     />
   );
 }

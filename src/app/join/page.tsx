@@ -31,8 +31,8 @@ export default async function JoinPage({ searchParams }: PageProps<"/join">) {
           <Link href="/" className="me-auto flex min-w-0 items-center gap-3 rounded-lg">
             <Logo className="size-11 sm:size-12" />
             <span className="min-w-0 leading-tight">
-              <span className="block truncate text-base/6 font-extrabold">{t.brand.association}</span>
-              <span className="block truncate text-xs/5 font-medium text-ink-soft">{t.brand.pillars}</span>
+              <span className="block truncate text-base/6 font-extrabold">{t.brand.clubShort}</span>
+              <span className="block truncate text-xs/5 font-medium text-ink-soft">{t.brand.affiliatedLine}</span>
             </span>
           </Link>
           <LanguageSwitch />

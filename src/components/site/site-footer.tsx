@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "@/components/brand";
+import { Logo, ParentLogo } from "@/components/brand";
 import { getSiteText } from "@/lib/locale";
 
 const linkClass =
@@ -12,12 +12,25 @@ export async function SiteFooter() {
   return (
     <footer className="no-print border-t border-line bg-surface">
       <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-8 px-4 py-10 sm:px-6 md:grid-cols-[1.6fr_1fr_1fr]">
-        <div className="flex items-start gap-4">
-          <Logo className="size-14" />
-          <div>
-            <p className="text-lg font-extrabold">{t.brand.association}</p>
-            <p className="mt-1 max-w-xs text-ink-soft">{t.brand.club}</p>
+        <div>
+          <div className="flex items-start gap-3">
+            <Logo alt={t.brand.logoAlt} className="size-14" />
+            <ParentLogo alt={t.brand.parentLogoAlt} className="size-14" />
+            <div>
+              <p className="text-lg font-extrabold">{t.brand.club}</p>
+              <p className="mt-1 max-w-xs text-sm text-ink-soft">{t.brand.affiliatedLine}</p>
+            </div>
           </div>
+          <section aria-labelledby="institutional-affiliation" className="mt-5">
+            <h2 id="institutional-affiliation" className="font-extrabold">
+              {t.brand.tutelleLabel}
+            </h2>
+            <ul className="mt-2 space-y-1 text-sm text-ink-soft">
+              {t.brand.tutelleLines.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </section>
         </div>
 
         <nav aria-labelledby="footer-explore">
@@ -58,7 +71,7 @@ export async function SiteFooter() {
       </div>
 
       <p className="mx-auto max-w-6xl border-t border-line px-4 py-5 text-sm text-ink-soft sm:px-6">
-        © <span className="tabular-nums">{year}</span> <bdi>A.J.A.S El-Khawarizmi</bdi>. {t.footer.rights}
+        © <span className="tabular-nums">{year}</span> <bdi>{t.brand.association}</bdi>. {t.footer.rights}
       </p>
     </footer>
   );

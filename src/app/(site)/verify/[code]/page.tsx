@@ -60,8 +60,8 @@ export default async function CertificatePage({ params }: PageProps<"/verify/[co
           <div className="relative flex items-center gap-4">
             <Logo className="size-14" />
             <div className="leading-tight">
-              <p className="text-lg font-extrabold">{text.brand.association}</p>
-              <p className="text-sm text-ink-soft">{text.brand.club}</p>
+              <p className="text-lg font-extrabold">{text.brand.clubShort}</p>
+              <p className="text-sm text-ink-soft">{text.brand.affiliatedLine}</p>
             </div>
           </div>
         </div>

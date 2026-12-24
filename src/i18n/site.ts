@@ -5,12 +5,25 @@ import type { Availability, BloodGroup, Gender, Skill } from "@/lib/options";
 /** Everything volunteers and visitors read. The team's screens use ./admin.ts. */
 const en = {
   brand: {
-    club: "Volunteering, Citizenship and Civil Society Club",
-    association: "A.J.A.S El-Khawarizmi",
-    pillars: "Volunteering, citizenship, civil society",
-    logoAlt: "A.J.A.S El-Khawarizmi logo",
+    clubShort: "Volunteer Club",
+    club: "Volunteering, Citizenship & Civil Society Club",
+    associationShort: "A.J.A.S El-Khawarizmi",
+    association: "A.J.A.S El-Khawarizmi Scientific Youth Association",
+    affiliatedLine: "A club of A.J.A.S El-Khawarizmi • Dar El-Chabab Raïd Zaghloul, Oran",
+    pillars: "Volunteering • Citizenship • Civil Society",
+    logoAlt: "Volunteering, Citizenship & Civil Society Club logo",
+    parentLogoAlt: "A.J.A.S El-Khawarizmi Association logo",
     description:
-      "Join field missions, civic campaigns and workshops with the Volunteering, Citizenship and Civil Society Club of A.J.A.S El-Khawarizmi.",
+      "Official platform of the Volunteering, Citizenship and Civil Society Club under A.J.A.S El-Khawarizmi — Dar El-Chabab Raïd Zaghloul, Oran.",
+    tutelleLabel: "Official Institutional Affiliation",
+    tutelleLines: [
+      "الجمهورية الجزائرية الديمقراطية الشعبية",
+      "وزارة الشباب",
+      "مديرية الشباب و الرياضة ولاية وهران",
+      "ديوان مؤسسات الشباب",
+      "دار الشباب الرائد زغلول",
+      "الجمعية الشبانية لنشاطات العلمية الخوارزمي",
+    ],
   },
 
   nav: {
@@ -336,12 +349,25 @@ export type SiteText = typeof en;
 
 const ar: SiteText = {
   brand: {
+    clubShort: "نادي التطوع",
     club: "نادي التطوع، المواطنة والمجتمع المدني",
-    association: "جمعية الخوارزمي",
-    pillars: "التطوع، المواطنة، المجتمع المدني",
-    logoAlt: "شعار جمعية الخوارزمي",
+    associationShort: "الجمعية الشبانية لنشاطات العلمية الخوارزمي",
+    association: "الجمعية الشبانية لنشاطات العلمية الخوارزمي",
+    affiliatedLine: "تابع للجمعية الشبانية لنشاطات العلمية الخوارزمي",
+    pillars: "التطوع • المواطنة • المجتمع المدني",
+    logoAlt: "شعار نادي التطوع، المواطنة والمجتمع المدني",
+    parentLogoAlt: "شعار الجمعية الشبانية لنشاطات العلمية الخوارزمي",
     description:
-      "انضم إلى المهمات الميدانية والحملات المواطنية والورشات مع نادي التطوع، المواطنة والمجتمع المدني بجمعية الخوارزمي.",
+      "الموقع الرسمي لنادي التطوع، المواطنة والمجتمع المدني التابع للجمعية الشبانية لنشاطات العلمية الخوارزمي — دار الشباب الرائد زغلول، وهران.",
+    tutelleLabel: "الإشراف والانتماء المؤسساتي",
+    tutelleLines: [
+      "الجمهورية الجزائرية الديمقراطية الشعبية",
+      "وزارة الشباب",
+      "مديرية الشباب و الرياضة ولاية وهران",
+      "ديوان مؤسسات الشباب",
+      "دار الشباب الرائد زغلول",
+      "الجمعية الشبانية لنشاطات العلمية الخوارزمي",
+    ],
   },
 
   nav: {

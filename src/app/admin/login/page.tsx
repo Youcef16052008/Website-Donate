@@ -37,8 +37,8 @@ export default async function LoginPage() {
           <div className="flex items-center gap-3">
             <Logo surface="dark" className="size-12" />
             <div className="leading-tight">
-              <p className="text-base/6 font-extrabold">{site.brand.association}</p>
-              <p className="text-xs/5 text-white/70">{site.brand.club}</p>
+              <p className="text-base/6 font-extrabold">{site.brand.clubShort}</p>
+              <p className="text-xs/5 text-white/70">{site.brand.affiliatedLine}</p>
             </div>
           </div>
           <Link
@@ -67,7 +67,7 @@ export default async function LoginPage() {
         </div>
 
         <p className="mt-10 text-xs text-white/55 lg:mt-0">
-          <bdi>{site.brand.association}</bdi> · {site.panel.private}
+          <bdi>{site.brand.clubShort}</bdi> · {site.panel.private}
         </p>
       </aside>
 
