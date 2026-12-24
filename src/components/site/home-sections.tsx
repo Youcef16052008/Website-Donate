@@ -17,7 +17,7 @@ import { PILLARS } from "./pillar-badge";
  * Three columns of different heights: the club's three pillars, holding up the same ground line.
  */
 const columns: Record<MissionPillar, { image: string; height: string; focus: string }> = {
-  volunteering: { image: "/images/pillars/volunteering.svg", height: "84%", focus: "42% 50%" },
+  volunteering: { image: "/images/pillars/volunteering.jpg", height: "84%", focus: "42% 50%" },
   citizenship: { image: "/images/pillars/citizenship.svg", height: "100%", focus: "50% 45%" },
   civil_society: { image: "/images/pillars/civil-society.svg", height: "91%", focus: "74% 50%" },
 };
