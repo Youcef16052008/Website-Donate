@@ -1,5 +1,8 @@
 import { eq, isNotNull, sql } from "drizzle-orm";
 import { db } from "@/db";
+
+/** Either the shared pool or a single transaction client (Neon's pooler needs both). */
+export type SeedDb = Pick<typeof db, "select" | "insert" | "execute">;
 import {
   adminUsers,
   callLogs,
@@ -18,19 +21,19 @@ const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 
 /** Creates the president's account from the environment, once, if no one can sign in yet. */
-export async function seedPresident() {
+export async function seedPresident(database: SeedDb = db) {
   const email = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
   const password = process.env.SEED_ADMIN_PASSWORD;
   if (!email || !password) return;
 
-  const [existing] = await db
+  const [existing] = await database
     .select({ id: adminUsers.id })
     .from(adminUsers)
     .where(isNotNull(adminUsers.passwordHash))
     .limit(1);
   if (existing) return;
 
-  await db
+  await database
     .insert(adminUsers)
     .values({
       fullName: process.env.SEED_ADMIN_NAME?.trim() || "رئيس النادي",
@@ -304,12 +307,13 @@ const sampleCalls: SampleCall[] = [
  * flagged is_sample and the president can remove it in one step from the Team
  * page. The numbers use the unallocated 0500 range, so no one real is called.
  */
-export async function seedSampleData() {
+export async function seedSampleData(database: SeedDb) {
   const today = startOfToday().getTime();
   const now = Date.now();
   const year = new Date().getFullYear();
 
-  await db.transaction(async (tx) => {
+  {
+    const tx = database;
     const [president] = await tx
       .select({ id: adminUsers.id })
       .from(adminUsers)
@@ -424,11 +428,11 @@ export async function seedSampleData() {
         : [],
     );
     await tx.insert(certificates).values(certificateRows);
-  });
+  }
 }
 
-export async function isEmpty(): Promise<boolean> {
-  const { rows } = await db.execute<{ empty: boolean }>(
+export async function isEmpty(database: SeedDb = db): Promise<boolean> {
+  const { rows } = await database.execute<{ empty: boolean }>(
     sql`select not exists (select 1 from ${volunteers}) and not exists (select 1 from ${missions}) as empty`,
   );
   return rows[0].empty;

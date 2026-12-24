@@ -11,6 +11,9 @@ Donors stay in `../_donors/` — reference only, never shipped or merged wholesa
 - [x] **Pillar photos**: real 2:3 JPEGs in `public/images/pillars/`
       (`volunteering.jpg`, `citizenship.jpg`, `civil-society.jpg`) with inline
       `blurDataURL` + `placeholder="blur"` on `<Image>`; `public/og.jpg` 1200×630.
+- [x] **Stock mission covers**: all 10 paths in `STOCK_COVERS` +
+      `FALLBACK_COVER` + `seed.ts` now exist in `public/images/missions/`
+      (1600×1067), plus `ajas-group.jpg`. Navbar `Logo` uses `public/brand/logo.png`.
 - [x] **PDF fonts**: real Cairo TTF (Medium/Bold/ExtraBold, SIL OFL) downloaded into
       `src/assets/pdf/` with `OFL-Cairo.txt`. Arabic certificate PDFs keep using
       `pdfkit` + `bidi-js` (do NOT use donor 4's `pdf-lib` + Helvetica — breaks Arabic).

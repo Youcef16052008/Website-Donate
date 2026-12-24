@@ -15,6 +15,10 @@ export const pool =
   globalForDb.__arenaNextJsPostgresqlPool ??
   new Pool({
     connectionString: databaseUrl,
+    // Serverless functions must fail fast instead of hanging until the host times out.
+    connectionTimeoutMillis: 10_000,
+    idleTimeoutMillis: 10_000,
+    max: 3,
   });
 
 if (process.env.NODE_ENV !== "production") {

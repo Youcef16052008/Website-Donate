@@ -34,10 +34,10 @@ Base: `civic-operations-system-blueprint.zip`, plus five surgical ports — no s
 
 ## Before you launch
 
-1. **Logo.** Replace `public/brand/logo.svg` with the official one, then run `node scripts/generate-icons.mjs`. The header, app icons, member card and certificates all update. `public/og.jpg` (the WhatsApp and Facebook preview) is a separate 1200x630 image.
+1. **Logo.** `public/brand/official-logo.jpeg` is the official source; `node scripts/generate-icons.mjs` produces `public/brand/logo.png`, PWA icons and PDF logo. `public/og.jpg` (1200×630) is the WhatsApp/Facebook preview card.
 2. **Sample data.** Sign in as president, open Team, choose "Remove sample data". Anything you added yourself stays.
 3. **Password and name.** Change both under Team. WhatsApp messages introduce you by that name.
-4. **Photos.** Replace the stock photos in `public/images` with your own.
+4. **Photos.** `public/images/pillars/*.jpg` (3 hero columns) and `public/images/missions/*.jpg` (10 stock/fallback covers + `ajas-group.jpg`) ship with real imagery; replace them with your club's own photos as campaigns are shot. `blood-drive.jpg` is a temporary clean stand-in — swap it for an emblem-free blood-drive photo.
 
 ## Put it online (Vercel with Supabase or Neon)
 
