@@ -27,6 +27,15 @@ const en = {
     switchLanguageLabel: "ع، التبديل إلى العربية",
   },
 
+  panel: {
+    eyebrow: "Volunteer club",
+    steps: "Three steps, one minute",
+    private: "Private area",
+    team: "For the club's team only",
+    card: "Verifiable certificate",
+    cardBody: "Every mission you attend is recorded, and anyone can verify it with its code.",
+  },
+
   hero: {
     title: "Your city needs your hands",
     body: "The Volunteering, Citizenship and Civil Society Club of A.J.A.S El-Khawarizmi connects you with real missions in the field. Sign up in a minute, a coordinator calls you, and you're in.",
@@ -235,6 +244,10 @@ const en = {
     noCard: "Not a member yet?",
     joinLink: "Join us",
     lostCode: "Lost your code? Ask your coordinator to send it to you on WhatsApp.",
+    passEyebrow: "Member pass",
+    passTitle: "Your pass, ready when you are",
+    passBody:
+      "A QR pass that opens your card at the entrance of every mission. Show it from your phone; it also works without internet once you open it.",
     errors: {
       phone: "Enter 10 digits starting with 05, 06 or 07.",
       code: "The code looks like AJAS-7F3A21.",
@@ -343,6 +356,15 @@ const ar: SiteText = {
     switchLanguage: "English",
     switchLanguageShort: "EN",
     switchLanguageLabel: "EN, switch to English",
+  },
+
+  panel: {
+    eyebrow: "نادي التطوع",
+    steps: "ثلاث خطوات، دقيقة واحدة",
+    private: "مساحة خاصة",
+    team: "لفريق النادي فقط",
+    card: "شهادة قابلة للتحقق",
+    cardBody: "كل مهمة تحضرها تُسجَّل باسمك، ويمكن لأي شخص التحقق منها برمزها.",
   },
 
   hero: {
@@ -561,6 +583,10 @@ const ar: SiteText = {
     noCard: "لست عضوًا بعد؟",
     joinLink: "تطوّع معنا",
     lostCode: "ضاع رمزك؟ اطلب من المنسّق إرساله إليك عبر واتساب.",
+    passEyebrow: "بطاقة العضوية",
+    passTitle: "بطاقتك، جاهزة وقتما تحتاجها",
+    passBody:
+      "بطاقة برمز QR تفتح سجلّك عند مدخل كل مهمة. أظهرها من هاتفك، وتعمل أيضًا دون إنترنت بعد فتحها مرة واحدة.",
     errors: {
       phone: "اكتب 10 أرقام تبدأ بـ 05 أو 06 أو 07.",
       code: "الرمز على شكل AJAS-7F3A21.",

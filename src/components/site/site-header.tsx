@@ -10,10 +10,10 @@ export async function SiteHeader() {
   const [t, member] = await Promise.all([getSiteText(), getMember()]);
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-line bg-surface">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-1 px-4 sm:px-6">
+    <header className="no-print sticky top-0 z-40 border-b border-line/70 bg-white/90 backdrop-blur-md">
+      <div className="mx-auto flex h-18 max-w-6xl items-center gap-1 px-4 sm:px-6">
         <Link href="/" className="me-auto flex min-w-0 items-center gap-3 rounded-lg">
-          <Logo className="size-10" />
+          <Logo className="size-11 sm:size-12" />
           <span className="min-w-0 leading-tight">
             <span className="block truncate text-base/6 font-extrabold">{t.brand.association}</span>
             <span className="block truncate text-xs/5 font-medium text-ink-soft">
@@ -32,7 +32,9 @@ export async function SiteHeader() {
         <LanguageSwitch />
 
         <span className="ms-1 hidden md:block">
-          <ButtonLink href={member ? "/member" : "/join"}>{member ? t.nav.card : t.nav.join}</ButtonLink>
+          <ButtonLink href={member ? "/member" : "/join"} className="shadow-elevated">
+            {member ? t.nav.card : t.nav.join}
+          </ButtonLink>
         </span>
       </div>
     </header>

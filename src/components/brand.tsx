@@ -3,19 +3,35 @@ import { cn } from "@/lib/cn";
 import { khatimPath } from "@/lib/khatim";
 
 /**
- * Official A.J.A.S El-Khawarizmi logo (public/brand/logo.png), generated together
- * with the PWA icons and PDF certificate logo by scripts/generate-icons.mjs.
+ * Official A.J.A.S El-Khawarizmi emblem (public/brand/logo.png): a circular,
+ * transparent-corner 640x640 PNG generated together with the PWA icons and the
+ * PDF certificate logo by scripts/generate-icons.mjs.
+ *
+ * `surface="dark"` adds a light ring around the emblem so it separates from
+ * Obsidian panels instead of reading as a bare white disc.
  */
-export function Logo({ alt = "", className }: { alt?: string; className?: string }) {
+export function Logo({
+  alt = "",
+  surface = "light",
+  className,
+}: {
+  alt?: string;
+  surface?: "light" | "dark";
+  className?: string;
+}) {
   return (
     <Image
       src="/brand/logo.png"
       alt={alt}
-      width={64}
-      height={64}
+      width={640}
+      height={640}
       unoptimized
       loading="eager"
-      className={cn("shrink-0", className)}
+      className={cn(
+        "shrink-0 rounded-full bg-white object-cover",
+        surface === "dark" ? "ring-2 ring-white/25 ring-offset-2 ring-offset-obsidian" : "ring-1 ring-line",
+        className,
+      )}
     />
   );
 }

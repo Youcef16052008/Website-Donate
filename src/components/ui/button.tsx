@@ -13,7 +13,7 @@ const variants: Record<Variant, string> = {
   primary: "bg-brand-red text-white hover:bg-brand-red-hover",
   green: "bg-brand-green text-white hover:bg-brand-green-hover",
   "green-soft": "bg-brand-green-soft text-brand-green-hover hover:bg-[#d6f7e6]",
-  ink: "bg-ink text-white hover:bg-[#1e293b]",
+  ink: "bg-obsidian text-white hover:bg-obsidian-soft",
   outline: "border border-[#cbd5e1] bg-surface text-ink hover:border-ink-soft hover:bg-surface-muted",
   ghost: "text-ink-soft hover:bg-[#f1f5f9] hover:text-ink",
   danger: "border border-[#f3c6ce] bg-surface text-brand-red hover:bg-brand-red-soft",

@@ -8,7 +8,7 @@ const tones: Record<Tone, string> = {
   red: "bg-brand-red-soft text-brand-red-hover",
   green: "bg-brand-green-soft text-brand-green-hover",
   neutral: "bg-[#f1f5f9] text-ink-soft",
-  ink: "bg-ink text-white",
+  ink: "bg-obsidian text-white",
 };
 
 export function Badge({

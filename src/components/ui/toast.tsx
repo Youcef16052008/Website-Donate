@@ -40,7 +40,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toast && (
           <p
             key={toast.id}
-            className="step-in flex max-w-md items-start gap-2.5 rounded-xl bg-ink px-4 py-3 font-semibold text-white shadow-card"
+            className="step-in flex max-w-md items-start gap-2.5 rounded-xl bg-obsidian px-4 py-3 font-semibold text-white shadow-card"
           >
             {toast.tone === "success" ? (
               <CircleCheck aria-hidden className="mt-1 size-5 shrink-0 text-[#4ade80]" />

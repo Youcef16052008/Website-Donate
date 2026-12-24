@@ -59,7 +59,7 @@ export function FilterLinks({
               className={cn(
                 "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 font-bold transition-colors",
                 item.active
-                  ? "border-ink bg-ink text-white"
+                  ? "border-obsidian bg-obsidian text-white"
                   : "border-[#cbd5e1] bg-surface text-ink hover:border-ink-soft",
               )}
             >

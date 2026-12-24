@@ -31,6 +31,7 @@ export const STOCK_COVERS = [
   "/images/missions/study-support.jpg",
   "/images/missions/park-cleanup.jpg",
   "/images/missions/workshop.jpg",
+  "/images/missions/tree-planting-misserghin.jpg",
 ] as const;
 
 export const FALLBACK_COVER: Record<"volunteering" | "citizenship" | "civil_society", string> = {

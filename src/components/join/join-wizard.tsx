@@ -4,7 +4,10 @@ import { ArrowRight, Check, CircleCheck, Copy } from "lucide-react";
 import { useEffect, useRef, useState, useTransition, type SubmitEvent } from "react";
 import { registerVolunteer } from "@/actions/member";
 import { isPhoneRegistered } from "@/actions/check-phone";
+import { KhatimPattern } from "@/components/brand";
 import { useLocale, useSiteText } from "@/components/locale-provider";
+import { MemberCard } from "@/components/member/member-card";
+import { AmbientMesh } from "@/components/ui/ambient";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Chip, describe, ErrorText, Field, FieldGroup, Input, Select, Switch } from "@/components/ui/form";
 import { Ltr, Phone } from "@/components/ui/text";
@@ -181,9 +184,24 @@ export function JoinWizard({
   const headings = [t.aboutTitle, t.placeTitle, t.skillsTitle];
   const normalizedPhone = normalizePhone(form.phone);
 
+  // The preview card on the right fills in as the volunteer types.
+  const previewName = form.fullName.trim() || text.how.sampleName;
+  const previewPlace = geo
+    ? form.commune
+      ? geo.placeLabel(form.wilaya, form.commune, locale)
+      : geo.wilayaLabel(form.wilaya, locale)
+    : undefined;
+  const previewSubtitle = [previewPlace, form.academicOrJob.trim()].filter(Boolean).join(" · ") || undefined;
+  const skillLabels = text.options.skills as Record<string, string>;
+  const previewSkills = form.skills.map((skill) => skillLabels[skill]).filter(Boolean);
+
   return (
-    <form onSubmit={submit} noValidate className="flex grow flex-col">
-      <div className="mx-auto w-full max-w-xl grow px-4 pt-6 pb-10 sm:px-6 sm:pt-10">
+    <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-10">
+      <form
+        onSubmit={submit}
+        noValidate
+        className="rounded-3xl border border-line bg-surface p-5 shadow-card sm:p-8"
+      >
         <p className="font-bold text-ink-soft">
           {t.step(step + 1, steps.length)}
           <span aria-hidden>{locale === "ar" ? "، " : ", "}</span>
@@ -436,10 +454,8 @@ export function JoinWizard({
             <input ref={trapRef} type="text" name="website" tabIndex={-1} autoComplete="off" />
           </label>
         </div>
-      </div>
 
-      <div className="sticky bottom-0 border-t border-line bg-surface">
-        <div className="mx-auto max-w-xl px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6">
+        <div className="mt-8 border-t border-line pt-5">
           <div aria-live="assertive">{formError && <ErrorText>{formError}</ErrorText>}</div>
           <div className="flex gap-2">
             {step > 0 && (
@@ -453,8 +469,41 @@ export function JoinWizard({
             </Button>
           </div>
         </div>
-      </div>
-    </form>
+      </form>
+
+      {/* Live preview: the Obsidian pass fills in with the name, commune and skills being typed. */}
+      <aside
+        id="live-preview"
+        aria-label={t.stepNames[2]}
+        className="obsidian-surface relative isolate hidden overflow-hidden rounded-3xl p-6 lg:sticky lg:top-24 lg:block lg:p-8"
+      >
+        <AmbientMesh className="-z-10" />
+        <KhatimPattern id="join-khatim" className="-z-10 text-white/5" />
+        <div className="relative grid gap-8">
+          <div>
+            <p className="text-sm font-bold tracking-wide text-brand-red uppercase">{text.member.passEyebrow}</p>
+            <p className="mt-2 text-2xl/9 font-extrabold text-white">{text.member.passTitle}</p>
+            <p className="mt-3 text-white/75">{text.member.passBody}</p>
+          </div>
+
+          <div className="mx-auto w-full max-w-88">
+            <MemberCard
+              id="join-preview"
+              name={previewName}
+              subtitle={previewSubtitle}
+              skills={previewSkills}
+              code="AJAS-••••••"
+              status="pending"
+              hours={0}
+              missions={0}
+              since={new Date().getFullYear()}
+              locale={locale}
+              t={text}
+            />
+          </div>
+        </div>
+      </aside>
+    </div>
   );
 }
 

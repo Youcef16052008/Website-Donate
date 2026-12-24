@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/brand";
-import { JoinWizard } from "@/components/join/join-wizard";
 import { LanguageSwitch } from "@/components/site/language-switch";
+import { JoinWizard } from "@/components/join/join-wizard";
 import { getMember } from "@/lib/auth";
 import { formatDay, formatTime } from "@/lib/dates";
 import { getLocale, getSiteText } from "@/lib/locale";
@@ -25,17 +25,21 @@ export default async function JoinPage({ searchParams }: PageProps<"/join">) {
   const mission = isUuid(missionId) ? await getPublicMission(missionId, locale) : null;
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="border-b border-line">
-        <div className="mx-auto flex h-16 max-w-xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-3 rounded-lg">
-            <Logo className="size-10" />
-            <span className="font-extrabold">{t.brand.association}</span>
+    <div className="min-h-dvh bg-surface-muted">
+      <header className="no-print border-b border-line/70 bg-white/90 backdrop-blur-md">
+        <div className="mx-auto flex h-18 max-w-6xl items-center gap-3 px-4 sm:px-6">
+          <Link href="/" className="me-auto flex min-w-0 items-center gap-3 rounded-lg">
+            <Logo className="size-11 sm:size-12" />
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate text-base/6 font-extrabold">{t.brand.association}</span>
+              <span className="block truncate text-xs/5 font-medium text-ink-soft">{t.brand.pillars}</span>
+            </span>
           </Link>
           <LanguageSwitch />
         </div>
       </header>
-      <main className="flex grow flex-col">
+
+      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
         <JoinWizard
           isMember={Boolean(member)}
           mission={

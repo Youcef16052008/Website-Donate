@@ -100,7 +100,7 @@ export function CheckInStation({ missions, missionId }: { missions: MissionOptio
 function Outcome({ result }: { result: CheckInResult }) {
   const style = {
     success: { box: "bg-brand-green text-white", icon: CircleCheck },
-    repeat: { box: "bg-ink text-white", icon: History },
+    repeat: { box: "bg-obsidian text-white", icon: History },
     problem: { box: "bg-brand-red text-white", icon: CircleAlert },
   }[result.tone];
   return (
@@ -189,7 +189,7 @@ function Scanner({ onCode }: { onCode: (code: string) => void }) {
   const problem = camera === "denied" ? t.denied : camera === "unavailable" ? t.unavailable : null;
 
   return (
-    <div className="overflow-hidden rounded-xl bg-ink text-white">
+    <div className="overflow-hidden rounded-xl bg-obsidian text-white">
       <div className={cn("relative aspect-square sm:aspect-4/3", camera !== "on" && "hidden")}>
         <video ref={videoRef} muted playsInline className="absolute inset-0 size-full object-cover" />
         <div aria-hidden className="absolute inset-0 m-auto size-3/5 max-w-72 rounded-xl border-4 border-white/85" />

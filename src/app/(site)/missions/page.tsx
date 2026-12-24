@@ -56,7 +56,7 @@ export default async function MissionsPage({ searchParams }: PageProps<"/mission
                 className={cn(
                   "inline-flex min-h-11 items-center rounded-full border px-4 font-bold transition-colors",
                   filter.active
-                    ? "border-ink bg-ink text-white"
+                    ? "border-obsidian bg-obsidian text-white"
                     : "border-[#cbd5e1] bg-surface text-ink hover:border-ink-soft",
                 )}
               >

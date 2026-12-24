@@ -151,7 +151,7 @@ export function DirectoryFilters({ values, counts, total, communes, missions }: 
           <SlidersHorizontal aria-hidden className="size-5" />
           <span className="sr-only sm:not-sr-only">{t.filters}</span>
           {active > 0 && (
-            <span className="grid size-6 place-items-center rounded-full bg-ink text-sm text-white">{active}</span>
+            <span className="grid size-6 place-items-center rounded-full bg-obsidian text-sm text-white">{active}</span>
           )}
         </Button>
       </div>
@@ -180,7 +180,7 @@ export function DirectoryFilters({ values, counts, total, communes, missions }: 
                 className={cn(
                   "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 font-bold transition-colors",
                   selected
-                    ? "border-ink bg-ink text-white"
+                    ? "border-obsidian bg-obsidian text-white"
                     : "border-[#cbd5e1] bg-surface text-ink hover:border-ink-soft",
                 )}
               >

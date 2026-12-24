@@ -1,43 +1,61 @@
 @import "tailwindcss";
 
 /* -------------------------------------------------------------------------- */
-/* Design tokens. 70% neutral canvas, 20% ink, 10% red and green.             */
+/* Design tokens — "Obsidian to White".                                       */
+/* 70% neutral canvas, 20% Obsidian ink, 10% Crimson red and Emerald green.  */
+/* No gold or yellow anywhere in the palette.                                 */
 /* -------------------------------------------------------------------------- */
 :root {
+  /* Obsidian */
+  --ink-deep: #090f1e;
+  --ink-soft-bg: #111a2e;
+
+  /* Crimson */
   --brand-red: #c8102e;
   --brand-red-hover: #a50d26;
   --brand-red-soft: #fef2f2;
 
+  /* Emerald */
   --brand-green: #00873e;
   --brand-green-hover: #006b31;
   --brand-green-soft: #ecfdf5;
 
+  /* Canvas */
   --surface-bg: #ffffff;
   --surface-muted: #f8fafc;
 
+  /* Type */
   --text-primary: #0f172a;
   --text-secondary: #475569;
 
+  /* Hairlines */
   --border-subtle: #e2e8f0;
 
   color-scheme: light;
 }
 
 @theme inline {
+  --color-obsidian: var(--ink-deep);
+  --color-obsidian-soft: var(--ink-soft-bg);
+
   --color-brand-red: var(--brand-red);
   --color-brand-red-hover: var(--brand-red-hover);
   --color-brand-red-soft: var(--brand-red-soft);
   --color-brand-green: var(--brand-green);
   --color-brand-green-hover: var(--brand-green-hover);
   --color-brand-green-soft: var(--brand-green-soft);
+
   --color-surface: var(--surface-bg);
   --color-surface-muted: var(--surface-muted);
+  /* `ink` is the text colour; `obsidian` is the dark surface. */
   --color-ink: var(--text-primary);
   --color-ink-soft: var(--text-secondary);
   --color-line: var(--border-subtle);
 
   --font-sans: var(--font-ui);
-  --shadow-card: 0 1px 3px rgb(15 23 42 / 0.08);
+
+  --shadow-card: 0 1px 2px rgb(9 15 30 / 0.04), 0 4px 14px -6px rgb(9 15 30 / 0.1);
+  --shadow-elevated: 0 2px 4px rgb(9 15 30 / 0.05), 0 18px 44px -18px rgb(9 15 30 / 0.32);
 }
 
 /* Arabic reads in Cairo. English reads in Plus Jakarta Sans, with Cairo for Arabic names.
@@ -99,8 +117,87 @@
   }
 
   ::selection {
-    background: var(--text-primary);
+    background: var(--ink-deep);
     color: #ffffff;
+  }
+
+  /* Phones, member codes, dates: never mirror the digits. */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Obsidian surfaces                                                          */
+/* -------------------------------------------------------------------------- */
+.obsidian-surface {
+  background-color: var(--ink-deep);
+  background-image:
+    radial-gradient(120% 80% at 100% 0%, rgb(17 26 46 / 0.9) 0%, transparent 55%),
+    linear-gradient(160deg, var(--ink-deep) 0%, #0c1324 55%, var(--ink-soft-bg) 100%);
+  color: #ffffff;
+}
+
+/* Hairline grid that only whispers. */
+.obsidian-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 20%, transparent 85%);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Ambient mesh drift: slow crimson + emerald orbs on Obsidian panels.        */
+/* Respects prefers-reduced-motion (see the global block at the bottom).       */
+/* -------------------------------------------------------------------------- */
+.ambient-mesh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  opacity: 0.5;
+  will-change: transform;
+}
+
+.ambient-orb-red {
+  background: radial-gradient(circle at 35% 35%, rgb(200 16 46 / 0.9) 0%, rgb(200 16 46 / 0) 70%);
+  animation: orb-drift-red 26s ease-in-out infinite alternate;
+}
+
+.ambient-orb-green {
+  background: radial-gradient(circle at 65% 65%, rgb(0 135 62 / 0.8) 0%, rgb(0 135 62 / 0) 70%);
+  animation: orb-drift-green 34s ease-in-out infinite alternate;
+}
+
+@keyframes orb-drift-red {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-2%, 10%, 0) scale(0.96);
+  }
+}
+
+@keyframes orb-drift-green {
+  0% {
+    transform: translate3d(6%, 8%, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-8%, -4%, 0) scale(0.94);
+  }
+  100% {
+    transform: translate3d(4%, 4%, 0) scale(1.1);
   }
 }
 
@@ -119,7 +216,8 @@ dialog.sheet {
   color: inherit;
 }
 dialog.sheet::backdrop {
-  background: rgb(15 23 42 / 0.5);
+  background: rgb(9 15 30 / 0.62);
+  backdrop-filter: blur(2px);
 }
 dialog.sheet[open] {
   animation: sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -149,7 +247,7 @@ html:has(dialog.sheet[open]) {
 }
 @keyframes panel-in {
   from {
-    transform: translateY(0.5rem);
+    transform: translateY(0.5rem) scale(0.985);
     opacity: 0;
   }
 }
@@ -164,18 +262,22 @@ html:has(dialog.sheet[open]) {
 /* -------------------------------------------------------------------------- */
 @keyframes pillar-rise {
   from {
-    clip-path: inset(100% 0 0 0 round 12px);
+    clip-path: inset(100% 0 0 0 round 14px);
   }
   to {
-    clip-path: inset(0 0 0 0 round 12px);
+    clip-path: inset(0 0 0 0 round 14px);
   }
 }
 .pillar {
-  clip-path: inset(0 0 0 0 round 12px);
+  clip-path: inset(0 0 0 0 round 14px);
   animation: pillar-rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(var(--order) * 110ms);
 }
+.pillar > * {
+  border-radius: 14px;
+}
 
+/* Wizard step change. */
 @keyframes step-in {
   from {
     opacity: 0;
@@ -202,13 +304,22 @@ html:has(dialog.sheet[open]) {
   ::backdrop {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .ambient-orb {
+    animation: none !important;
   }
 }
 
 @media print {
-  .no-print {
+  .no-print,
+  .ambient-mesh {
     display: none !important;
+  }
+  .obsidian-surface {
+    background: #ffffff !important;
+    color: #000000 !important;
   }
 }

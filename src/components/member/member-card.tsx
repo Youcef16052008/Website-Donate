@@ -17,23 +17,48 @@ type Props = {
   since: number;
   locale: Locale;
   t: SiteText;
+  /** Extra line under the name: commune, job, wilaya… */
+  subtitle?: string;
+  /** Skill labels shown as small chips under the name. */
+  skills?: readonly string[];
   className?: string;
 };
 
 /** The digital ID volunteers show at the entrance of a mission. */
-export function MemberCard({ id, name, code, status, hours, missions, since, locale, t, className }: Props) {
+export function MemberCard({
+  id,
+  name,
+  code,
+  status,
+  hours,
+  missions,
+  since,
+  locale,
+  t,
+  subtitle,
+  skills,
+  className,
+}: Props) {
   const active = status === "active";
   const qr = active ? qrPath(code) : null;
 
   return (
     <article
-      className={cn("relative w-full max-w-88 overflow-hidden rounded-xl bg-ink p-5 text-white", className)}
+      className={cn(
+        "obsidian-surface relative w-full max-w-88 overflow-hidden rounded-2xl p-5 text-white shadow-elevated ring-1 ring-white/10",
+        className,
+      )}
     >
+      {/* Crimson → emerald top rail: the club's two pillars on one card. */}
+      <span
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-brand-red via-brand-red to-brand-green"
+      />
       <KhatimPattern id={`${id}-pattern`} className="text-white/7" />
 
       <div className="relative">
         <header className="flex items-center gap-3">
-          <Logo className="size-11" />
+          <Logo surface="dark" className="size-11 rounded-full object-contain" />
           <div className="min-w-0 leading-tight">
             <p className="text-base/6 font-extrabold">{t.brand.association}</p>
             <p className="text-xs/5 text-white/75">{t.brand.club}</p>
@@ -42,13 +67,19 @@ export function MemberCard({ id, name, code, status, hours, missions, since, loc
 
         <div className="mt-6">
           <p className="text-2xl/9 font-extrabold">
-            <bdi>{name}</bdi>
+            <bdi>{name.trim() || "—"}</bdi>
           </p>
+          {subtitle && (
+            <p className="mt-0.5 text-sm/6 font-medium text-white/70">
+              <bdi>{subtitle}</bdi>
+            </p>
+          )}
           <p
             className={cn(
               "mt-1 inline-flex items-center gap-1.5 font-bold",
               active ? "text-[#4ade80]" : "text-white/75",
             )}
+            dir="auto"
           >
             {active ? (
               <BadgeCheck aria-hidden className="size-5" />
@@ -57,6 +88,18 @@ export function MemberCard({ id, name, code, status, hours, missions, since, loc
             )}
             {active ? t.member.active : status === "pending" ? t.member.pending : t.member.inactive}
           </p>
+          {skills && skills.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-1.5">
+              {skills.slice(0, 4).map((skill) => (
+                <li
+                  key={skill}
+                  className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs/5 font-semibold text-white/85 ring-1 ring-white/15"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div className="mt-5 rounded-lg bg-white p-4 text-ink">

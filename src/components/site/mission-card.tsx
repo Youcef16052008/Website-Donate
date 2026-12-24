@@ -23,7 +23,8 @@ export function isUrgent(mission: PublicMission): boolean {
 
 function UrgentTag({ children }: { children: string }) {
   return (
-    <span className="absolute start-3 top-3 rounded-full bg-brand-red px-3 py-0.5 text-sm/6 font-bold text-white">
+    <span className="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-brand-red px-3 py-0.5 text-sm/6 font-bold text-white shadow-elevated">
+      <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-white" />
       {children}
     </span>
   );
@@ -43,7 +44,10 @@ export function SpotsMeter({ mission, locale, t }: Props) {
         </span>
       </div>
       <div aria-hidden className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-line">
-        <div className="h-full rounded-full bg-brand-green" style={{ width: `${share}%` }} />
+        <div
+          className="h-full rounded-full bg-linear-to-r from-brand-green to-[#22c55e] transition-[width] duration-500"
+          style={{ width: `${share}%` }}
+        />
       </div>
     </div>
   );
@@ -71,7 +75,7 @@ function Facts({ mission, locale }: Pick<Props, "mission" | "locale">) {
 }
 
 const cardClass =
-  "group relative overflow-hidden rounded-xl border border-line bg-surface shadow-card transition-colors hover:border-[#94a3b8] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink";
+  "group relative overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#cbd5e1] hover:shadow-elevated has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink";
 
 /** The next mission, given twice the room because it needs people soonest. */
 export function FeaturedMission({ mission, locale, t, heading: Heading = "h3" }: Props) {

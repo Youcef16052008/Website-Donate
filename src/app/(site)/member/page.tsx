@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { KhatimPattern, Logo } from "@/components/brand";
 import { MemberCard } from "@/components/member/member-card";
 import { OfflineCard, SignOutButton } from "@/components/member/offline-card";
 import { OpenCardForm } from "@/components/member/open-card-form";
 import { Badge, type Tone } from "@/components/ui/badge";
+import { AmbientMesh } from "@/components/ui/ambient";
 import { ButtonLink } from "@/components/ui/button";
 import { Ltr } from "@/components/ui/text";
 import type { AttendanceStatus } from "@/db/schema";
@@ -39,19 +41,56 @@ export default async function MemberPage({ searchParams }: PageProps<"/member">)
 
   if (!member) {
     return (
-      <div className="mx-auto max-w-md px-4 py-10 sm:px-6 lg:py-16">
-        <h1 className="text-3xl font-extrabold sm:text-4xl">{t.loginTitle}</h1>
-        <p className="mt-2 text-ink-soft">{t.loginBody}</p>
-        <div className="mt-7">
-          <OpenCardForm />
-        </div>
-        <p className="mt-6 text-sm text-ink-soft">{t.lostCode}</p>
-        <p className="mt-6 flex flex-wrap items-center gap-x-3 border-t border-line pt-4">
-          {t.noCard}
-          <Link href="/join" className="inline-flex min-h-11 items-center font-bold text-brand-red hover:underline">
-            {t.joinLink}
-          </Link>
-        </p>
+      <div className="grid lg:min-h-[calc(100dvh-4.5rem)] lg:grid-cols-[1fr_1.05fr]">
+        {/* Obsidian pass showcase: what the volunteer is unlocking. */}
+        <aside className="obsidian-surface relative isolate overflow-hidden px-4 py-10 sm:px-8 lg:flex lg:flex-col lg:justify-center lg:px-14 lg:py-16">
+          <AmbientMesh className="-z-10" />
+          <div aria-hidden className="obsidian-grid pointer-events-none absolute inset-0 -z-10" />
+          <KhatimPattern id="member-unlock-khatim" className="-z-10 text-white/5" />
+
+          <div className="relative mx-auto grid w-full max-w-md gap-8">
+            <div>
+              <p className="inline-flex items-center gap-2 text-sm font-bold tracking-wide text-brand-red uppercase">
+                <span aria-hidden className="size-1.5 rounded-full bg-brand-red" />
+                {t.passEyebrow}
+              </p>
+              <h2 className="mt-3 text-3xl/11 font-extrabold text-white sm:text-4xl/13">{t.passTitle}</h2>
+              <p className="mt-4 text-white/75">{t.passBody}</p>
+            </div>
+
+            <div className="mx-auto w-full max-w-88">
+              <MemberCard
+                id="unlock-preview"
+                name={text.how.sampleName}
+                code="AJAS-••••••"
+                status="pending"
+                hours={0}
+                missions={0}
+                since={new Date().getFullYear()}
+                locale={locale}
+                t={text}
+              />
+            </div>
+          </div>
+        </aside>
+
+        <main className="flex items-center px-4 py-10 sm:px-8 lg:px-14 lg:py-16">
+          <div className="mx-auto w-full max-w-md">
+            <Logo className="size-12 lg:hidden" />
+            <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl lg:mt-0">{t.loginTitle}</h1>
+            <p className="mt-2 text-ink-soft">{t.loginBody}</p>
+            <div className="mt-7 rounded-2xl border border-line bg-surface p-6 shadow-elevated sm:p-8">
+              <OpenCardForm />
+              <p className="mt-5 text-sm text-ink-soft">{t.lostCode}</p>
+            </div>
+            <p className="mt-6 flex flex-wrap items-center gap-x-3 border-t border-line pt-4">
+              {t.noCard}
+              <Link href="/join" className="inline-flex min-h-11 items-center font-bold text-brand-red hover:underline">
+                {t.joinLink}
+              </Link>
+            </p>
+          </div>
+        </main>
       </div>
     );
   }

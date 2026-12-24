@@ -191,7 +191,7 @@ function LastCall({ call }: { call: CallSummary | null }) {
   const { icon: Icon, color } = outcomeStyle[call.outcome];
   const Channel = channelIcon[call.channel];
   // Ported from LastCallLine (volunteer-club-system-blueprint.zip): a call
-  // already made about THIS mission gets an unmissable amber warning so a
+  // already made about THIS mission gets an unmissable crimson warning so a
   // second coordinator doesn't dial again. Confirmed stays green.
   const alreadyForMission = call.aboutThisMission && call.outcome !== "confirmed";
   return (
@@ -201,7 +201,7 @@ function LastCall({ call }: { call: CallSummary | null }) {
         call.outcome === "confirmed"
           ? "bg-brand-green-soft"
           : alreadyForMission
-            ? "bg-amber-100 text-amber-900"
+            ? "border-s-2 border-brand-red bg-brand-red-soft text-brand-red-hover"
             : "bg-surface-muted",
       )}
     >
