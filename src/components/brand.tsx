@@ -3,14 +3,13 @@ import { cn } from "@/lib/cn";
 import { khatimPath } from "@/lib/khatim";
 
 /**
- * Placeholder mark: the letter خ of الخوارزمي inside a khatim, the eight-pointed
- * star of Algerian zellige. Swap public/brand/logo.svg for the official logo and
- * run scripts/generate-icons.mjs; it updates everywhere.
+ * Official A.J.A.S El-Khawarizmi logo (public/brand/logo.png), generated together
+ * with the PWA icons and PDF certificate logo by scripts/generate-icons.mjs.
  */
 export function Logo({ alt = "", className }: { alt?: string; className?: string }) {
   return (
     <Image
-      src="/brand/logo.svg"
+      src="/brand/logo.png"
       alt={alt}
       width={64}
       height={64}
