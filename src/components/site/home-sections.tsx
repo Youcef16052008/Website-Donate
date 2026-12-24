@@ -11,15 +11,32 @@ import type { getImpactStats } from "@/lib/queries/public";
 import { PILLARS } from "./pillar-badge";
 
 /**
- * Placeholder pillar art (SVG in public/images/pillars/): the blueprint zip
- * shipped no .jpg photos, so importing them broke the build. Replace these
- * SVG files — same paths, .jpg also works — with real club photos.
  * Three columns of different heights: the club's three pillars, holding up the same ground line.
+ * Real 2:3 club photography in public/images/pillars/ with tiny inline blur placeholders
+ * so slow 4G visitors see a smooth blur-up instead of an empty box.
  */
-const columns: Record<MissionPillar, { image: string; height: string; focus: string }> = {
-  volunteering: { image: "/images/pillars/volunteering.jpg", height: "84%", focus: "42% 50%" },
-  citizenship: { image: "/images/pillars/citizenship.svg", height: "100%", focus: "50% 45%" },
-  civil_society: { image: "/images/pillars/civil-society.svg", height: "91%", focus: "74% 50%" },
+const columns: Record<MissionPillar, { image: string; height: string; focus: string; blurDataURL: string }> = {
+  volunteering: {
+    image: "/images/pillars/volunteering.jpg",
+    height: "84%",
+    focus: "42% 50%",
+    blurDataURL:
+      "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAASAAwDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAQFAgP/xAAiEAABBAEDBQEAAAAAAAAAAAABAAIDBDEREiETIjJRYXH/xAAXAQADAQAAAAAAAAAAAAAAAAAAAQID/8QAFhEBAQEAAAAAAAAAAAAAAAAAAQAR/9oADAMBAAIRAxEAPwDUF97K747TNN2ADlTLAj6pOu34U1NNDJI1x7izlSrjXy2HPGD6WZi1pl1i8XfoTcQG08DKEIJt/9k=",
+  },
+  citizenship: {
+    image: "/images/pillars/citizenship.jpg",
+    height: "100%",
+    focus: "50% 45%",
+    blurDataURL:
+      "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAASAAwDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAMEBf/EAB8QAAIBBAIDAAAAAAAAAAAAAAECAAMEETETQSEicf/EABYBAQEBAAAAAAAAAAAAAAAAAAIAA//EABURAQEAAAAAAAAAAAAAAAAAAAEA/9oADAMBAAIRAxEAPwCdsihTTrk4I6l0pWKKAXYH5OU906uGwT4xNFvUPH7Y33MkmEqgcehIHcRIk3//2Q==",
+  },
+  civil_society: {
+    image: "/images/pillars/civil-society.jpg",
+    height: "91%",
+    focus: "74% 50%",
+    blurDataURL:
+      "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAASAAwDASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAUCAwT/xAAhEAACAgICAQUAAAAAAAAAAAABAgADBCEREgUxMkFRcf/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAFxEBAQEBAAAAAAAAAAAAAAAAAAERIf/aAAwDAQACEQMRAD8An5Na7XLggsW9w+YiNjcnkbjKqqqzrbdYB9BWlGTkYddzL3J/BJdUmMb6xUI1qL29YQjgV//Z",
+  },
 };
 
 export function Hero({ t }: { t: SiteText }) {
@@ -41,7 +58,7 @@ export function Hero({ t }: { t: SiteText }) {
       <Reveal>
         <ul className="grid h-60 grid-cols-3 items-end gap-2 sm:h-96 sm:gap-3 lg:h-[30rem]">
           {PILLARS.map((pillar, order) => {
-            const { image, height, focus } = columns[pillar];
+            const { image, height, focus, blurDataURL } = columns[pillar];
             return (
               <li key={pillar} className="pillar" style={{ height, "--order": order } as CSSProperties}>
                 <Link
@@ -53,13 +70,15 @@ export function Hero({ t }: { t: SiteText }) {
                     alt={t.pillars[pillar].alt}
                     fill
                     preload
+                    placeholder="blur"
+                    blurDataURL={blurDataURL}
                     sizes="(min-width: 1024px) 320px, (min-width: 640px) 260px, 170px"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     style={{ objectPosition: focus }}
                   />
                   <span
                     aria-hidden
-                    className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-ink via-ink/70 to-transparent"
+                    className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-ink/95 via-ink/70 to-transparent"
                   />
                   <span className="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
                     <span className="block text-[0.9375rem]/6 font-extrabold sm:text-xl/8">

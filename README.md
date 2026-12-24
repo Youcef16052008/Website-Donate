@@ -30,7 +30,7 @@ Base: `civic-operations-system-blueprint.zip`, plus five surgical ports — no s
 2. **Homepage motion** (`motion/react`, from `unified-…`): `Reveal` + animated `CountUp` impact counters on the public homepage only; `/admin` stays animation-free.
 3. **`SETUP_KEY` guard + double-call warning** (from `volunteer-club-system-blueprint.zip`): first-account creation requires the key when set; a volunteer already called about the selected mission shows an amber "already contacted" banner in the directory.
 4. **Shareable card link** (`/card/[token]`, from `volunteer-club-system-blueprint (1).zip`): `volunteers.card_token` (unguessable UUID) opens a read-only card with no sign-in; the WhatsApp approval message links to it.
-5. **Font/asset fixes** (learned from `volunteer-club-system-blueprint.zip`): web fonts now come from `@fontsource-variable/*` via npm (the zip shipped no `.woff2` files, which broke `next/font/local`); Cairo `.ttf` files for Arabic PDF certificates live in `src/assets/pdf/`; pillar photos in `public/images/pillars/` are SVG placeholders — replace with real club photos.
+5. **Font/asset fixes** (learned from `volunteer-club-system-blueprint.zip`): web fonts now come from `@fontsource-variable/*` via npm (the zip shipped no `.woff2` files, which broke `next/font/local`); Cairo `.ttf` files for Arabic PDF certificates live in `src/assets/pdf/`; pillar photos live in `public/images/pillars/` (real 2:3 JPEGs with inline blur placeholders), and `public/og.jpg` is the 1200×630 share card.
 
 ## Before you launch
 

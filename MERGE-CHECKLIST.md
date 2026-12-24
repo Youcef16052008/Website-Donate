@@ -8,8 +8,9 @@ Donors stay in `../_donors/` — reference only, never shipped or merged wholesa
 - [x] **Fonts fix**: `src/app/fonts.ts` no longer uses `next/font/local` on missing
       `.woff2` files. Now `@fontsource-variable/cairo` + `@fontsource-variable/plus-jakarta-sans`;
       `globals.css` uses family names "Cairo Variable" / "Plus Jakarta Sans Variable".
-- [x] **Pillar photos**: missing `public/images/pillars/*.jpg` imports replaced by
-      SVG placeholders at the same paths (`.svg`, swap to real `.jpg` anytime).
+- [x] **Pillar photos**: real 2:3 JPEGs in `public/images/pillars/`
+      (`volunteering.jpg`, `citizenship.jpg`, `civil-society.jpg`) with inline
+      `blurDataURL` + `placeholder="blur"` on `<Image>`; `public/og.jpg` 1200×630.
 - [x] **PDF fonts**: real Cairo TTF (Medium/Bold/ExtraBold, SIL OFL) downloaded into
       `src/assets/pdf/` with `OFL-Cairo.txt`. Arabic certificate PDFs keep using
       `pdfkit` + `bidi-js` (do NOT use donor 4's `pdf-lib` + Helvetica — breaks Arabic).
@@ -47,9 +48,8 @@ Donors stay in `../_donors/` — reference only, never shipped or merged wholesa
   5. call a volunteer for a mission → second coordinator sees the amber banner
   6. phone (390px): QR camera check-in credits hours; download an Arabic
      certificate PDF from `/verify/[code]/pdf` (letters connected, numbers LTR)
-- [ ] Replace placeholders: `public/brand/logo.svg` (official) →
-      `node scripts/generate-icons.mjs`; `public/images/pillars/*.svg` → real photos;
-      `public/og.jpg` 1200×630.
+- [x] Replace placeholders: official logo → `public/brand/official-logo.jpeg` +
+      `node scripts/generate-icons.mjs`; 3 pillar JPEGs + `public/og.jpg` 1200×630.
 - [ ] Set `SETUP_KEY`, `SEED_ADMIN_*`, `SEED_SAMPLE_DATA=false`, `SITE_URL` in prod env.
 - [ ] Optional (skipped port — donor `print-button`): print roster button on
       `/admin/missions/[id]`.
